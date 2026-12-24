@@ -5,20 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ducklul</title>
   <meta name="description" content="ducklul’s portfolio: backend engineer, projects, and a path through code and robotics." />
-  <meta name="theme-color" content="#1B2250" />
+  <meta name="theme-color" content="#1f74c4" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
+  <!-- One shot, drawn once. Its colours come from .day / .dusk in style.css. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="1080" x2="1230" y1="0" y2="0"><stop stop-color="#1d1b3f" stop-opacity="0"/><stop offset="1" stop-color="#1d1b3f"/></linearGradient>
+    <symbol id="shot" viewBox="0 0 1600 900" overflow="visible">
+      <g transform="translate(230)"><path fill="var(--cloud)" d="M560 860A60 60 0 0 1 600 760A61 61 0 0 1 690 700A62 62 0 0 1 700 590A55 55 0 0 1 770 520A57 57 0 0 1 790 420A63 63 0 0 1 890 370A58 58 0 0 1 990 400A53 53 0 0 1 1040 480A51 51 0 0 1 1050 570A53 53 0 0 1 1130 620A48 48 0 0 1 1160 700A63 63 0 0 1 1270 720A53 53 0 0 1 1350 770A56 56 0 0 1 1450 770A55 55 0 0 1 1540 810A63 63 0 0 1 1640 860Z"/>
+      <path fill="var(--shade)" d="M640 870A53 53 0 0 1 690 790A57 57 0 0 1 790 770A55 55 0 0 1 830 680A53 53 0 0 1 920 650A53 53 0 0 1 950 560A45 45 0 0 1 1020 520A33 33 0 0 1 1050 570A53 53 0 0 1 1130 620A48 48 0 0 1 1160 700A63 63 0 0 1 1270 720A53 53 0 0 1 1350 770A56 56 0 0 1 1450 770A55 55 0 0 1 1540 810A63 63 0 0 1 1640 860V870Z"/></g>
+      <path fill="var(--hill)" d="M-400 830Q300 750 900 805T2000 780V920H-400Z"/>
+      <path fill="var(--hill-2)" d="M-400 872Q500 800 1100 850T2000 838V920H-400Z"/>
+      <g fill="none" stroke="var(--wire)" stroke-width="2.5">
+        <path d="M-100 262Q650 470 1400 262M1400 262Q1700 330 2000 240M1400 330Q1700 400 2000 310"/>
+      </g>
+      <path fill="var(--line)" d="M1393 212h14l5 660h-24zM1330 262h140v9h-140zM1346 330h108v8h-108zM1338 246h8v16h-8zM1454 246h8v16h-8zM1396 246h8v16h-8zM1354 316h8v14h-8zM1438 316h8v14h-8zM1412 372h34v62h-34zM1408 384h42v5h-42z"/>
+    </symbol>
+    <symbol id="duck" viewBox="-50 -70 102 78" overflow="visible">
+      <path fill="#e8792b" d="M-8 0h5v7h-9zM8 0h5v7H4zM-30-52l-17 6q2 7 18 5z"/>
+      <path fill="#ffd84d" d="M-33-46a17 17 0 1 1 32 8C10-30 34-28 49-40 50-14 32 3 4 3-22 3-38-12-29-34q-4-5-4-12z"/>
+      <path fill="#eeb02c" d="M-2-22Q14-29 34-23 26-5 9-6-1-8-2-22z"/>
+      <circle cx="-21" cy="-50" r="2.8" fill="#16324f"/>
+    </symbol>
+  </svg>
+
   <header class="bar">
     <nav class="nav" aria-label="Main">
-      <a href="#home" class="nav-home">Home</a>
+      <a href="#home">Home</a>
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -37,161 +58,19 @@
   </div>
 
   <main>
-    <section id="home" class="hero">
-      <div class="scene" aria-hidden="true">
-  <div class="layer l-sky"></div>
-  <svg class="layer l-stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="#F8FBFF"><circle cx="169" cy="111" r="1" opacity="0.7"/><circle cx="534" cy="101" r="0.8" opacity="0.7"/><circle cx="1105" cy="28" r="1" opacity="0.5"/><circle cx="567" cy="187" r="1" opacity="0.7"/><circle cx="1443" cy="124" r="0.8" opacity="0.7"/><circle cx="1489" cy="208" r="1" opacity="0.7"/><circle cx="938" cy="110" r="0.8" opacity="0.7"/><circle cx="1136" cy="301" r="1.2" opacity="0.7"/><circle cx="678" cy="114" r="0.8" opacity="0.9"/><circle cx="1324" cy="73" r="1" opacity="0.5"/><circle cx="809" cy="54" r="1.2" opacity="0.9"/><circle cx="666" cy="144" r="0.8" opacity="0.7"/><circle cx="1043" cy="52" r="0.8" opacity="0.7"/><circle cx="710" cy="291" r="1.6" opacity="0.7"/><circle cx="1008" cy="24" r="1" opacity="0.5"/><circle cx="888" cy="27" r="1" opacity="0.9"/><circle cx="696" cy="81" r="1.6" opacity="0.5"/><circle cx="1067" cy="275" r="1.6" opacity="0.7"/><circle cx="1195" cy="54" r="1" opacity="0.7"/><circle cx="1088" cy="296" r="1.2" opacity="0.9"/><circle cx="1160" cy="94" r="1.2" opacity="0.7"/><circle cx="1384" cy="205" r="1" opacity="0.7"/><circle cx="299" cy="288" r="1.2" opacity="0.9"/><circle cx="1029" cy="112" r="1.6" opacity="0.9"/><circle cx="244" cy="267" r="0.8" opacity="0.9"/><circle cx="782" cy="24" r="0.8" opacity="0.9"/><circle cx="830" cy="288" r="0.8" opacity="0.7"/><circle cx="200" cy="95" r="0.8" opacity="0.9"/><circle cx="949" cy="221" r="1.6" opacity="0.7"/><circle cx="514" cy="252" r="1.6" opacity="0.5"/><circle cx="705" cy="232" r="1.6" opacity="0.9"/><circle cx="659" cy="65" r="1" opacity="0.7"/><circle cx="1275" cy="25" r="1.2" opacity="0.5"/><circle cx="1447" cy="21" r="0.8" opacity="0.5"/><circle cx="328" cy="126" r="0.8" opacity="0.9"/><circle cx="591" cy="174" r="1.2" opacity="0.5"/><circle cx="1279" cy="265" r="0.8" opacity="0.7"/><circle cx="1506" cy="308" r="0.8" opacity="0.9"/><circle cx="1286" cy="138" r="1" opacity="0.9"/><circle cx="1096" cy="233" r="0.8" opacity="0.7"/><circle cx="1306" cy="221" r="1" opacity="0.9"/><circle cx="428" cy="283" r="1" opacity="0.9"/><circle cx="452" cy="287" r="1" opacity="0.5"/><circle cx="1527" cy="187" r="1" opacity="0.7"/><circle cx="1245" cy="171" r="1" opacity="0.5"/><circle cx="408" cy="59" r="1" opacity="0.5"/><circle cx="281" cy="55" r="1.2" opacity="0.7"/><circle cx="208" cy="232" r="1.6" opacity="0.9"/><circle cx="1453" cy="74" r="1" opacity="0.7"/><circle cx="1296" cy="19" r="0.8" opacity="0.5"/><circle cx="1177" cy="193" r="1.2" opacity="0.5"/><circle cx="1453" cy="268" r="1.2" opacity="0.9"/><circle cx="1414" cy="106" r="0.8" opacity="0.7"/><circle cx="227" cy="22" r="0.8" opacity="0.9"/><circle cx="1266" cy="273" r="1.6" opacity="0.5"/><circle cx="398" cy="104" r="0.8" opacity="0.5"/><circle cx="363" cy="90" r="1.2" opacity="0.9"/><circle cx="205" cy="306" r="0.8" opacity="0.5"/><circle cx="1404" cy="246" r="0.8" opacity="0.5"/><circle cx="679" cy="210" r="1.6" opacity="0.7"/><circle cx="1065" cy="191" r="1.6" opacity="0.5"/><circle cx="1240" cy="201" r="0.8" opacity="0.9"/><circle cx="1445" cy="30" r="1" opacity="0.5"/><circle cx="845" cy="242" r="1.2" opacity="0.9"/><circle cx="768" cy="217" r="1" opacity="0.9"/><circle cx="348" cy="58" r="0.8" opacity="0.7"/><circle cx="183" cy="217" r="1" opacity="0.9"/><circle cx="1207" cy="184" r="1.2" opacity="0.7"/><circle cx="248" cy="91" r="1.6" opacity="0.5"/><circle cx="685" cy="285" r="1.2" opacity="0.7"/></svg>
-  <svg class="layer l-moon" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-    <defs><radialGradient id="mg"><stop offset="0" stop-color="#FFF4DA" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4DA" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="1240" cy="190" r="190" fill="url(#mg)"/><circle cx="1240" cy="190" r="58" fill="#FFF6E3"/>
-    <circle cx="1222" cy="176" r="9" fill="#F0DFC0" opacity=".7"/><circle cx="1260" cy="208" r="6" fill="#F0DFC0" opacity=".6"/>
-  </svg>
-  <svg class="layer l-far" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A9AD8"/><stop offset="1" stop-color="#5A6CB8"/></linearGradient></defs><path d="M0 560 L120 500 L220 540 L360 440 L470 520 L600 470 L720 540 L880 430 L1010 510 L1140 460 L1280 530 L1420 450 L1600 540 L1600 900 L0 900Z" fill="url(#rg)" opacity=".85"/></svg>
-  <svg class="layer l-mid" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect x="-20" y="559" width="88" height="401" fill="#2F3A86"/>
-<polygon points="-26,559 24,519 74,559" fill="#2F3A86"/>
-<polygon points="-26,559 24,519 74,559 69,565 24,528 -21,565" fill="#EAF3FC"/>
-<rect x="87" y="552" width="100" height="408" fill="#2F3A86"/>
-<polygon points="81,552 137,521 193,552" fill="#2F3A86"/>
-<polygon points="81,552 137,521 193,552 188,558 137,530 86,558" fill="#EAF3FC"/>
-<rect x="203" y="552" width="88" height="408" fill="#2F3A86"/>
-<polygon points="197,552 247,506 297,552" fill="#2F3A86"/>
-<polygon points="197,552 247,506 297,552 292,558 247,515 202,558" fill="#EAF3FC"/>
-<rect x="295" y="571" width="109" height="389" fill="#2F3A86"/>
-<polygon points="289,571 350,535 410,571" fill="#2F3A86"/>
-<polygon points="289,571 350,535 410,571 405,577 350,544 294,577" fill="#EAF3FC"/>
-<rect x="422" y="595" width="101" height="365" fill="#2F3A86"/>
-<polygon points="416,595 472,556 529,595" fill="#2F3A86"/>
-<polygon points="416,595 472,556 529,595 524,601 472,565 421,601" fill="#EAF3FC"/>
-<rect x="537" y="601" width="108" height="359" fill="#2F3A86"/>
-<polygon points="531,601 591,559 651,601" fill="#2F3A86"/>
-<polygon points="531,601 591,559 651,601 646,607 591,568 536,607" fill="#EAF3FC"/>
-<rect x="661" y="593" width="66" height="367" fill="#2F3A86"/>
-<polygon points="655,593 694,555 733,593" fill="#2F3A86"/>
-<polygon points="655,593 694,555 733,593 728,599 694,564 660,599" fill="#EAF3FC"/>
-<rect x="731" y="604" width="73" height="356" fill="#2F3A86"/>
-<polygon points="725,604 768,577 810,604" fill="#2F3A86"/>
-<polygon points="725,604 768,577 810,604 805,610 768,586 730,610" fill="#EAF3FC"/>
-<rect x="820" y="621" width="86" height="339" fill="#2F3A86"/>
-<polygon points="814,621 863,577 912,621" fill="#2F3A86"/>
-<polygon points="814,621 863,577 912,621 907,627 863,586 819,627" fill="#EAF3FC"/>
-<rect x="918" y="619" width="81" height="341" fill="#2F3A86"/>
-<polygon points="912,619 958,584 1005,619" fill="#2F3A86"/>
-<polygon points="912,619 958,584 1005,619 1000,625 958,593 917,625" fill="#EAF3FC"/>
-<rect x="1006" y="599" width="68" height="361" fill="#2F3A86"/>
-<polygon points="1000,599 1040,570 1080,599" fill="#2F3A86"/>
-<polygon points="1000,599 1040,570 1080,599 1075,605 1040,579 1005,605" fill="#EAF3FC"/>
-<rect x="1093" y="559" width="71" height="401" fill="#2F3A86"/>
-<polygon points="1087,559 1128,527 1170,559" fill="#2F3A86"/>
-<polygon points="1087,559 1128,527 1170,559 1165,565 1128,536 1092,565" fill="#EAF3FC"/>
-<rect x="1172" y="581" width="86" height="379" fill="#2F3A86"/>
-<polygon points="1166,581 1215,552 1264,581" fill="#2F3A86"/>
-<polygon points="1166,581 1215,552 1264,581 1259,587 1215,561 1171,587" fill="#EAF3FC"/>
-<rect x="1280" y="628" width="79" height="332" fill="#2F3A86"/>
-<polygon points="1274,628 1320,596 1365,628" fill="#2F3A86"/>
-<polygon points="1274,628 1320,596 1365,628 1360,634 1320,605 1279,634" fill="#EAF3FC"/>
-<rect x="1381" y="625" width="66" height="335" fill="#2F3A86"/>
-<polygon points="1375,625 1414,595 1453,625" fill="#2F3A86"/>
-<polygon points="1375,625 1414,595 1453,625 1448,631 1414,604 1380,631" fill="#EAF3FC"/>
-<rect x="1459" y="552" width="60" height="408" fill="#2F3A86"/>
-<polygon points="1453,552 1489,516 1525,552" fill="#2F3A86"/>
-<polygon points="1453,552 1489,516 1525,552 1520,558 1489,525 1458,558" fill="#EAF3FC"/>
-<rect x="1529" y="599" width="97" height="361" fill="#2F3A86"/>
-<polygon points="1523,599 1578,573 1632,599" fill="#2F3A86"/>
-<polygon points="1523,599 1578,573 1632,599 1627,605 1578,582 1528,605" fill="#EAF3FC"/><g fill="#FFB45E" filter="url(#glow)" opacity=".75"><rect x="20" y="573" width="14" height="20" rx="2"/><rect x="97" y="566" width="14" height="20" rx="2"/><rect x="97" y="650" width="14" height="20" rx="2"/><rect x="127" y="650" width="14" height="20" rx="2"/><rect x="213" y="566" width="14" height="20" rx="2"/><rect x="213" y="608" width="14" height="20" rx="2"/><rect x="243" y="566" width="14" height="20" rx="2"/><rect x="243" y="608" width="14" height="20" rx="2"/><rect x="243" y="650" width="14" height="20" rx="2"/><rect x="577" y="615" width="14" height="20" rx="2"/><rect x="671" y="607" width="14" height="20" rx="2"/><rect x="671" y="649" width="14" height="20" rx="2"/><rect x="1016" y="613" width="14" height="20" rx="2"/><rect x="1103" y="615" width="14" height="20" rx="2"/><rect x="1212" y="595" width="14" height="20" rx="2"/><rect x="1290" y="642" width="14" height="20" rx="2"/><rect x="1391" y="639" width="14" height="20" rx="2"/><rect x="1469" y="650" width="14" height="20" rx="2"/></g><g fill="#FFC98A"><rect x="20" y="573" width="14" height="20" rx="2"/><rect x="97" y="566" width="14" height="20" rx="2"/><rect x="97" y="650" width="14" height="20" rx="2"/><rect x="127" y="650" width="14" height="20" rx="2"/><rect x="213" y="566" width="14" height="20" rx="2"/><rect x="213" y="608" width="14" height="20" rx="2"/><rect x="243" y="566" width="14" height="20" rx="2"/><rect x="243" y="608" width="14" height="20" rx="2"/><rect x="243" y="650" width="14" height="20" rx="2"/><rect x="577" y="615" width="14" height="20" rx="2"/><rect x="671" y="607" width="14" height="20" rx="2"/><rect x="671" y="649" width="14" height="20" rx="2"/><rect x="1016" y="613" width="14" height="20" rx="2"/><rect x="1103" y="615" width="14" height="20" rx="2"/><rect x="1212" y="595" width="14" height="20" rx="2"/><rect x="1290" y="642" width="14" height="20" rx="2"/><rect x="1391" y="639" width="14" height="20" rx="2"/><rect x="1469" y="650" width="14" height="20" rx="2"/></g></svg>
-  <svg class="layer l-near" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><rect x="-30" y="597" width="143" height="443" fill="#1B2250"/>
-<polygon points="-36,597 42,567 119,597" fill="#1B2250"/>
-<polygon points="-36,597 42,567 119,597 114,603 42,576 -31,603" fill="#EAF3FC"/>
-<rect x="119" y="664" width="116" height="376" fill="#1B2250"/>
-<polygon points="113,664 177,635 241,664" fill="#1B2250"/>
-<polygon points="113,664 177,635 241,664 236,670 177,644 118,670" fill="#EAF3FC"/>
-<rect x="254" y="604" width="108" height="436" fill="#1B2250"/>
-<polygon points="248,604 308,573 368,604" fill="#1B2250"/>
-<polygon points="248,604 308,573 368,604 363,610 308,582 253,610" fill="#EAF3FC"/>
-<rect x="366" y="636" width="94" height="404" fill="#1B2250"/>
-<polygon points="360,636 413,597 466,636" fill="#1B2250"/>
-<polygon points="360,636 413,597 466,636 461,642 413,606 365,642" fill="#EAF3FC"/>
-<rect x="475" y="613" width="98" height="427" fill="#1B2250"/>
-<polygon points="469,613 524,577 579,613" fill="#1B2250"/>
-<polygon points="469,613 524,577 579,613 574,619 524,586 474,619" fill="#EAF3FC"/>
-<rect x="588" y="631" width="134" height="409" fill="#1B2250"/>
-<polygon points="582,631 655,604 728,631" fill="#1B2250"/>
-<polygon points="582,631 655,604 728,631 723,637 655,613 587,637" fill="#EAF3FC"/>
-<rect x="736" y="660" width="112" height="380" fill="#1B2250"/>
-<polygon points="730,660 792,619 854,660" fill="#1B2250"/>
-<polygon points="730,660 792,619 854,660 849,666 792,628 735,666" fill="#EAF3FC"/>
-<rect x="864" y="596" width="114" height="444" fill="#1B2250"/>
-<polygon points="858,596 921,570 984,596" fill="#1B2250"/>
-<polygon points="858,596 921,570 984,596 979,602 921,579 863,602" fill="#EAF3FC"/>
-<rect x="998" y="631" width="91" height="409" fill="#1B2250"/>
-<polygon points="992,631 1044,586 1095,631" fill="#1B2250"/>
-<polygon points="992,631 1044,586 1095,631 1090,637 1044,595 997,637" fill="#EAF3FC"/>
-<rect x="1108" y="669" width="106" height="371" fill="#1B2250"/>
-<polygon points="1102,669 1161,632 1220,669" fill="#1B2250"/>
-<polygon points="1102,669 1161,632 1220,669 1215,675 1161,641 1107,675" fill="#EAF3FC"/>
-<rect x="1232" y="640" width="121" height="400" fill="#1B2250"/>
-<polygon points="1226,640 1292,604 1359,640" fill="#1B2250"/>
-<polygon points="1226,640 1292,604 1359,640 1354,646 1292,613 1231,646" fill="#EAF3FC"/>
-<rect x="1363" y="642" width="114" height="398" fill="#1B2250"/>
-<polygon points="1357,642 1420,598 1483,642" fill="#1B2250"/>
-<polygon points="1357,642 1420,598 1483,642 1478,648 1420,607 1362,648" fill="#EAF3FC"/>
-<rect x="1483" y="635" width="150" height="405" fill="#1B2250"/>
-<polygon points="1477,635 1558,604 1639,635" fill="#1B2250"/>
-<polygon points="1477,635 1558,604 1639,635 1634,641 1558,613 1482,641" fill="#EAF3FC"/>
-<rect x="1645" y="593" width="145" height="447" fill="#1B2250"/>
-<polygon points="1639,593 1718,566 1796,593" fill="#1B2250"/>
-<polygon points="1639,593 1718,566 1796,593 1791,599 1718,575 1644,599" fill="#EAF3FC"/><g fill="#FFB45E" filter="url(#glow)" opacity=".8"><rect x="-20" y="653" width="16" height="22" rx="2"/><rect x="-20" y="695" width="16" height="22" rx="2"/><rect x="10" y="695" width="16" height="22" rx="2"/><rect x="40" y="611" width="16" height="22" rx="2"/><rect x="70" y="611" width="16" height="22" rx="2"/><rect x="129" y="678" width="16" height="22" rx="2"/><rect x="159" y="678" width="16" height="22" rx="2"/><rect x="189" y="678" width="16" height="22" rx="2"/><rect x="264" y="702" width="16" height="22" rx="2"/><rect x="324" y="618" width="16" height="22" rx="2"/><rect x="324" y="660" width="16" height="22" rx="2"/><rect x="376" y="692" width="16" height="22" rx="2"/><rect x="376" y="734" width="16" height="22" rx="2"/><rect x="406" y="650" width="16" height="22" rx="2"/><rect x="406" y="734" width="16" height="22" rx="2"/><rect x="515" y="627" width="16" height="22" rx="2"/><rect x="515" y="669" width="16" height="22" rx="2"/><rect x="515" y="711" width="16" height="22" rx="2"/><rect x="598" y="645" width="16" height="22" rx="2"/><rect x="628" y="687" width="16" height="22" rx="2"/><rect x="658" y="645" width="16" height="22" rx="2"/><rect x="776" y="674" width="16" height="22" rx="2"/><rect x="874" y="652" width="16" height="22" rx="2"/><rect x="904" y="694" width="16" height="22" rx="2"/><rect x="934" y="736" width="16" height="22" rx="2"/><rect x="1008" y="645" width="16" height="22" rx="2"/><rect x="1008" y="687" width="16" height="22" rx="2"/><rect x="1038" y="645" width="16" height="22" rx="2"/><rect x="1118" y="683" width="16" height="22" rx="2"/><rect x="1148" y="683" width="16" height="22" rx="2"/><rect x="1148" y="725" width="16" height="22" rx="2"/><rect x="1242" y="654" width="16" height="22" rx="2"/><rect x="1242" y="696" width="16" height="22" rx="2"/><rect x="1302" y="696" width="16" height="22" rx="2"/><rect x="1373" y="698" width="16" height="22" rx="2"/><rect x="1403" y="656" width="16" height="22" rx="2"/><rect x="1403" y="698" width="16" height="22" rx="2"/><rect x="1433" y="698" width="16" height="22" rx="2"/><rect x="1493" y="649" width="16" height="22" rx="2"/><rect x="1523" y="691" width="16" height="22" rx="2"/><rect x="1583" y="691" width="16" height="22" rx="2"/><rect x="1655" y="649" width="16" height="22" rx="2"/><rect x="1655" y="691" width="16" height="22" rx="2"/><rect x="1685" y="691" width="16" height="22" rx="2"/><rect x="1685" y="733" width="16" height="22" rx="2"/><rect x="1715" y="649" width="16" height="22" rx="2"/><rect x="1745" y="649" width="16" height="22" rx="2"/><rect x="1745" y="691" width="16" height="22" rx="2"/></g><g fill="#FFC98A"><rect x="-20" y="653" width="16" height="22" rx="2"/><rect x="-20" y="695" width="16" height="22" rx="2"/><rect x="10" y="695" width="16" height="22" rx="2"/><rect x="40" y="611" width="16" height="22" rx="2"/><rect x="70" y="611" width="16" height="22" rx="2"/><rect x="129" y="678" width="16" height="22" rx="2"/><rect x="159" y="678" width="16" height="22" rx="2"/><rect x="189" y="678" width="16" height="22" rx="2"/><rect x="264" y="702" width="16" height="22" rx="2"/><rect x="324" y="618" width="16" height="22" rx="2"/><rect x="324" y="660" width="16" height="22" rx="2"/><rect x="376" y="692" width="16" height="22" rx="2"/><rect x="376" y="734" width="16" height="22" rx="2"/><rect x="406" y="650" width="16" height="22" rx="2"/><rect x="406" y="734" width="16" height="22" rx="2"/><rect x="515" y="627" width="16" height="22" rx="2"/><rect x="515" y="669" width="16" height="22" rx="2"/><rect x="515" y="711" width="16" height="22" rx="2"/><rect x="598" y="645" width="16" height="22" rx="2"/><rect x="628" y="687" width="16" height="22" rx="2"/><rect x="658" y="645" width="16" height="22" rx="2"/><rect x="776" y="674" width="16" height="22" rx="2"/><rect x="874" y="652" width="16" height="22" rx="2"/><rect x="904" y="694" width="16" height="22" rx="2"/><rect x="934" y="736" width="16" height="22" rx="2"/><rect x="1008" y="645" width="16" height="22" rx="2"/><rect x="1008" y="687" width="16" height="22" rx="2"/><rect x="1038" y="645" width="16" height="22" rx="2"/><rect x="1118" y="683" width="16" height="22" rx="2"/><rect x="1148" y="683" width="16" height="22" rx="2"/><rect x="1148" y="725" width="16" height="22" rx="2"/><rect x="1242" y="654" width="16" height="22" rx="2"/><rect x="1242" y="696" width="16" height="22" rx="2"/><rect x="1302" y="696" width="16" height="22" rx="2"/><rect x="1373" y="698" width="16" height="22" rx="2"/><rect x="1403" y="656" width="16" height="22" rx="2"/><rect x="1403" y="698" width="16" height="22" rx="2"/><rect x="1433" y="698" width="16" height="22" rx="2"/><rect x="1493" y="649" width="16" height="22" rx="2"/><rect x="1523" y="691" width="16" height="22" rx="2"/><rect x="1583" y="691" width="16" height="22" rx="2"/><rect x="1655" y="649" width="16" height="22" rx="2"/><rect x="1655" y="691" width="16" height="22" rx="2"/><rect x="1685" y="691" width="16" height="22" rx="2"/><rect x="1685" y="733" width="16" height="22" rx="2"/><rect x="1715" y="649" width="16" height="22" rx="2"/><rect x="1745" y="649" width="16" height="22" rx="2"/><rect x="1745" y="691" width="16" height="22" rx="2"/></g><rect x="56" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="19,800 60,717 101,800" fill="#141B47"/>
-<polygon points="39,754 60,717 81,754 70,760 60,746 50,760" fill="#EAF3FC"/>
-<polygon points="27,844 60,771 93,844" fill="#141B47"/>
-<polygon points="43,804 60,771 77,804 68,809 60,796 52,809" fill="#EAF3FC"/>
-<polygon points="36,884 60,820 84,884" fill="#141B47"/>
-<polygon points="48,849 60,820 72,849 66,853 60,842 54,853" fill="#EAF3FC"/>
-<rect x="146" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="115,800 150,730 185,800" fill="#141B47"/>
-<polygon points="132,761 150,730 168,761 159,766 150,754 141,766" fill="#EAF3FC"/>
-<polygon points="122,844 150,782 178,844" fill="#141B47"/>
-<polygon points="136,810 150,782 164,810 157,814 150,804 143,814" fill="#EAF3FC"/>
-<polygon points="130,884 150,830 170,884" fill="#141B47"/>
-<polygon points="140,854 150,830 160,854 155,858 150,849 145,858" fill="#EAF3FC"/>
-<rect x="1446" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="1409,800 1450,719 1491,800" fill="#141B47"/>
-<polygon points="1430,755 1450,719 1470,755 1460,761 1450,747 1440,761" fill="#EAF3FC"/>
-<polygon points="1417,844 1450,772 1483,844" fill="#141B47"/>
-<polygon points="1434,804 1450,772 1466,804 1458,809 1450,797 1442,809" fill="#EAF3FC"/>
-<polygon points="1427,884 1450,821 1473,884" fill="#141B47"/>
-<polygon points="1438,850 1450,821 1462,850 1456,854 1450,843 1444,854" fill="#EAF3FC"/>
-<rect x="1536" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="1511,800 1540,742 1569,800" fill="#141B47"/>
-<polygon points="1525,768 1540,742 1555,768 1547,772 1540,762 1533,772" fill="#EAF3FC"/>
-<polygon points="1517,844 1540,792 1563,844" fill="#141B47"/>
-<polygon points="1528,816 1540,792 1552,816 1546,819 1540,810 1534,819" fill="#EAF3FC"/>
-<polygon points="1523,884 1540,839 1557,884" fill="#141B47"/>
-<polygon points="1532,859 1540,839 1548,859 1544,862 1540,855 1536,862" fill="#EAF3FC"/>
-<rect x="816" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="786,800 820,732 854,800" fill="#141B47"/>
-<polygon points="803,763 820,732 837,763 828,767 820,756 812,767" fill="#EAF3FC"/>
-<polygon points="793,844 820,784 847,844" fill="#141B47"/>
-<polygon points="806,811 820,784 834,811 827,815 820,805 813,815" fill="#EAF3FC"/>
-<polygon points="801,884 820,832 839,884" fill="#141B47"/>
-<polygon points="810,855 820,832 830,855 825,859 820,850 815,859" fill="#EAF3FC"/>
-<rect x="1006" y="780" width="8" height="30" fill="#141B47"/>
-<polygon points="974,800 1010,728 1046,800" fill="#141B47"/>
-<polygon points="992,760 1010,728 1028,760 1019,765 1010,753 1001,765" fill="#EAF3FC"/>
-<polygon points="981,844 1010,780 1039,844" fill="#141B47"/>
-<polygon points="996,809 1010,780 1024,809 1017,813 1010,802 1003,813" fill="#EAF3FC"/>
-<polygon points="989,884 1010,828 1031,884" fill="#141B47"/>
-<polygon points="1000,853 1010,828 1020,853 1015,857 1010,848 1005,857" fill="#EAF3FC"/>
-    <rect x="1176" y="610" width="7" height="200" fill="#0F1640"/><rect x="1166" y="600" width="27" height="16" rx="3" fill="#0F1640"/>
-    <defs><radialGradient id="lg"><stop offset="0" stop-color="#FFB45E" stop-opacity=".75"/><stop offset="1" stop-color="#FFB45E" stop-opacity="0"/></radialGradient></defs><circle cx="1179" cy="620" r="130" fill="url(#lg)"/><rect x="1170" y="605" width="19" height="9" rx="2" fill="#FFE3B0"/></svg>
-  <canvas class="snow" data-snow></canvas>
-</div>
-      <div class="hero-copy">
+    <section id="home" class="hero day">
+      <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <use href="#shot"/>
+        <g class="wire"><path d="M-100 330Q650 570 1400 330"/><g transform="translate(1270 367)"><use class="duck" href="#duck" x="-50" y="-70" width="102" height="78"/></g></g>
+      </svg>
+      <div class="title">
         <h1>ducklul</h1>
-        <p class="role">Backend engineer and <span class="nowrap">real-world</span> systems thinker.</p>
-        <a class="btn btn-snow" href="#projects">See projects</a>
+        <a class="btn" href="#projects">See projects</a>
       </div>
-      <div class="hero-ground">
-        <svg class="drift" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 38 C180 8 340 6 520 30 C720 56 900 8 1100 14 C1260 18 1360 40 1440 24 L1440 70Z"/></svg>
+      <p class="sub">Backend engineer and <span class="nowrap">real-world</span> systems thinker.</p>
+    </section>
+
+    <div class="wrap links">
         <ul class="socials" aria-label="Find me elsewhere">
           <li><a href="https://youtube.com/@ducklul2505?si=fCUxirE0moer8lMX" class="social" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
           <li><a href="https://www.twitch.tv/ducklul11/" class="social" target="_blank" rel="noopener noreferrer" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a></li>
@@ -203,80 +82,63 @@
           <li><a href="https://steamcommunity.com/id/ducklul1/" class="social" target="_blank" rel="noopener noreferrer" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a></li>
         </ul>
         <p class="where">Currently in <a href="https://maps.app.goo.gl/jzTJVzGhZ3T8fJEZ9" target="_blank" rel="noopener noreferrer">United States</a></p>
+    </div>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article>
+          <h3>ducklul.dev</h3>
+          <p>My personal website where I showcase my work, projects, and thoughts about technology and coding.</p>
+          <a href="https://ducklul.dev" target="_blank" rel="noopener noreferrer">Visit ducklul.dev</a>
+        </article>
+        <article>
+          <h3>Duck United Bot</h3>
+          <p>A custom Discord bot built for moderation, utilities, and community engagement.</p>
+          <a href="https://discord.gg/ShkKeVf3en" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+        </article>
       </div>
     </section>
 
-    <section id="projects" class="snow-sec">
-      <div class="wrap">
-        <h2>Projects</h2>
-        <div class="boards">
-          <article class="board board-a">
-            <svg class="roof" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><polygon class="roof-tile" points="0,14 50,0 100,14"/><polygon class="roof-snow" points="0,14 50,0 100,14 94,14 50,4.6 6,14"/></svg>
-            <div class="lit lit-one" aria-hidden="true"></div>
-            <h3>ducklul.dev</h3>
-            <p>My personal website where I showcase my work, projects, and thoughts about technology and coding.</p>
-            <a class="btn btn-snow" href="https://ducklul.dev" target="_blank" rel="noopener noreferrer">Visit ducklul.dev</a>
-          </article>
-          <article class="board board-b">
-            <svg class="roof" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><polygon class="roof-tile" points="0,14 50,0 100,14"/><polygon class="roof-snow" points="0,14 50,0 100,14 94,14 50,4.6 6,14"/></svg>
-            <div class="lit lit-two" aria-hidden="true"></div>
-            <h3>Duck United Bot</h3>
-            <p>A custom Discord bot built for moderation, utilities, and community engagement.</p>
-            <a class="btn btn-snow" href="https://discord.gg/ShkKeVf3en" target="_blank" rel="noopener noreferrer">Join the Discord</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="snow-sec about">
-      <div class="wrap about-grid">
-        <h2>About me</h2>
-        <div class="about-text">
+    <section id="about" class="wrap split">
+      <h2>About me</h2>
+      <div>
         <p>Hey, I’m duck! I am interested in programming and have been developing for around 6 years now, mostly working on backend development. I honestly enjoy building and designing programs that work well and is clean, easy to keep up, and designed in a way that actually makes sense.</p>
         <p>I am comfortable working on backend systems and applications that keep everything running well behind the scenes. That is what I am passionate about, but I am willing to learn new things!</p>
         <p>I enjoy technology and love pretty much everything about it, but when I am not coding, I like to play video games, play guitar and ukulele, and mess around with robotics. I am constantly trying to keep up with new technology and am always open to talking about tech related topics!</p>
         <p>I always strive to keep learning and put in my best effort towards that. Personally, the best work gets done when I keep improving till it feels just right.</p>
-        </div>
-        <aside class="facts" aria-label="Quick facts">
-          <dl>
-            <div><dt>Coding for</dt><dd>About 6 years</dd></div>
-            <div><dt>Focus</dt><dd>Backend systems</dd></div>
-            <div><dt>Learning now</dt><dd>Robotics and C++</dd></div>
-            <div><dt>Off the clock</dt><dd>Video games, guitar, ukulele</dd></div>
-          </dl>
-        </aside>
       </div>
     </section>
 
-    <section id="experience" class="snow-sec trail">
-      <div class="wrap">
-        <h2>Personal experience</h2>
-        <ol class="steps">
-          <li class="now"><span class="yr">2026</span><div><h3>Learning Robotics &amp; C++</h3><p>Developing skills in control systems and hardware integration to build real-world robotics applications.</p></div></li>
+    <section id="experience" class="wrap split">
+      <h2>Personal experience</h2>
+      <ol class="steps">
+          <li class="now"><span class="yr">2026<svg class="now-duck" viewBox="-50 -70 102 78" aria-hidden="true"><use href="#duck" x="-50" y="-70" width="102" height="78"/></svg></span><div><h3>Learning Robotics &amp; C++</h3><p>Developing skills in control systems and hardware integration to build real-world robotics applications.</p></div></li>
           <li><span class="yr">2025</span><div><h3>Working on becoming a full-stack developer</h3><p>Combining backend and frontend skills to build full applications.</p></div></li>
           <li><span class="yr">2023</span><div><h3>Learned HTML, CSS, JavaScript</h3><p>To broaden my abilities to the frontend.</p></div></li>
           <li><span class="yr">2022</span><div><h3>Learned Java</h3><p>Expanding my skill set to strongly typed languages and object-oriented programming.</p></div></li>
           <li><span class="yr">2020</span><div><h3>Learned Python</h3><p>I began my coding journey with Python, focusing on basic programming concepts.</p></div></li>
         </ol>
-      </div>
     </section>
 
-    <section id="contact" class="night">
-      <svg class="drift drift-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L0 30 C200 62 380 60 560 38 C760 14 940 62 1120 52 C1280 44 1380 24 1440 40 L1440 0Z"/></svg>
-      <canvas class="snow" data-snow></canvas>
-      <div class="wrap narrow">
+    <section id="contact" class="dusk">
+      <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <use href="#shot"/>
+        <g class="wire"><path d="M-100 330Q650 570 1400 330"/><g transform="translate(1270 367) scale(-1 1)"><use class="duck" href="#duck" x="-50" y="-70" width="102" height="78"/></g></g>
+      </svg>
+      <div class="wrap">
         <h2>Contact me</h2>
-        <p class="lead-s">Want to collaborate, ask a question, or just say hi? Drop me a message below:</p>
+        <p>Want to collaborate, ask a question, or just say hi? Drop me a message below:</p>
         <form class="contact-form" action="https://formspree.io/f/mqalbgvy" method="POST">
           <div class="row">
             <label>Name<input type="text" name="name" autocomplete="name" required /></label>
             <label>Email<input type="email" name="email" autocomplete="email" required /></label>
           </div>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button type="submit" class="btn btn-snow">Send message</button>
+          <button type="submit" class="btn">Send message</button>
         </form>
       </div>
-      <footer class="site-footer"><p>© 2027 ducklul – All Rights Reserved.</p></footer>
+      <footer><p>© 2027 ducklul – All Rights Reserved.</p></footer>
     </section>
   </main>
 </body>
