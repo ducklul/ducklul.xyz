@@ -23,17 +23,20 @@
   // m: measured prop. top is where it rests, H its height.
   const over = (top, k, s) => ({ x: vw / 2, y: top - k * s, s });
   const POSES = {
-    home: () => ({ x: vw / 2, y: (tall ? 0.2 : 0.15) * vh + 230 * S0, s: S0 }),
+    home: () => ({ x: vw / 2, y: (tall && vh > 480 ? 0.2 : 0.15) * vh + 230 * S0, s: S0 }),
     toast(m) {
       const s = S0 * 1.18, h = $('h2', m.prop).offsetHeight, y = m.top + min(h, 90) * 0.42 - 32 * s;
       return { x: vw / 2, y, s, w: (tall ? 0.64 * vw : m.prop.offsetWidth / 2 + 80) / (155 * s), open: (vh + 8 + m.over - y) / s - 166, ly: 0.7, blush: 1, turn: 0.18, nod: 0 };
     },
-    talk: m => tall ? { x: vw * 0.5, y: m.top - 0.115 * vw - 34, s: 0.62 * vw / 1280, bg: SKY, grow: 1, ly: 0.3 }
-      : { x: vw * 0.235, y: vh * 0.5, s: min(0.56 * vh / 900, 0.37 * vw / 1280), bg: SKY, grow: 1, lx: 0.5 },
-    egg(m) { const rim = m.top - 50, s = min(S0 * 1.12, (rim - m.cap.offsetHeight + 46) / 262); return { ...over(rim, 92, s), ly: -0.35, blush: 1 }; },
-    mug: m => ({ ...over(m.top, 58, min(S0 * 1.22, (m.top - 74) / 232)), eyes: 'wide' }),
+    talk(m) {
+      const s = min(0.62 * vw / 1280, (m.top - 102) / 405);
+      return tall ? { x: vw * 0.5, y: m.top - 237 * s - 34, s, bg: SKY, grow: 1, ly: 0.3 }
+        : { x: vw * 0.235, y: vh * 0.5, s: min(0.56 * vh / 900, 0.37 * vw / 1280), bg: SKY, grow: 1, lx: 0.5 };
+    },
+    egg(m) { const rim = m.top - 50, s = min(S0 * (tall ? 1.05 : 1.12), (rim - m.cap.offsetHeight + 46) / 262); return { ...over(rim, 92, s), ly: -0.35, blush: 1 }; },
+    mug: m => ({ ...over(m.top, 58, min(S0 * (tall ? 1.05 : 1.22), (m.top - 74) / 232)), eyes: 'wide' }),
     code: m => ({ ...over(m.top, 101, min(S0 * 1.22, (m.top - 74) / 276)), eyes: 'tag', still: 1 }),
-    nerd: m => ({ ...over(m.top, 101, min(S0 * (tall ? 1.02 : 1.2), (m.top - 74) / 292)), glasses: 1, ly: 0.6 }),
+    nerd: m => ({ ...over(m.top, 101, min(S0 * (tall ? 0.95 : 1.2), (m.top - 74) / 292)), glasses: 1, ly: 0.6 }),
     robot: m => { const s = (m.top - (tall ? 64 : 16)) / 1050; return { ...over(m.top, 350, s), bg: NAVY, skin: STEEL, eyes: 'led', grow: 1, bot: 1 }; },
     mail: m => ({ ...over(m.top, 66, min(S0 * 1.05, (m.top - 74) / 244)), open: 34, ly: 0.5, turn: 0.45, nod: 0 }),
   };
@@ -44,8 +47,8 @@
   const IN = 0.42, OUT = 0.36;
 
   function measure() {
-    vw = root.clientWidth; vh = innerHeight; tall = vw <= 800;
-    S0 = (tall ? 1.02 * vw : min(0.74 * vw, 1.2 * vh)) / 1000;
+    vw = root.clientWidth; vh = innerHeight; tall = matchMedia('(max-width: 800px)').matches;
+    S0 = min((tall ? 1.02 : 0.74) * vw, 1.2 * vh) / 1000;
     let y = 0;
     beats = $$('.beat').map((el, i, all) => {
       const name = el.dataset.face, prop = $('.prop', el), [lo, gap, hold] = HOLD[name], m = { el, name, prop, pin: $('.pin', el), cap: $('.cap', el), i };
@@ -53,7 +56,7 @@
         if (name === 'talk') { prop.style.left = tall ? 0 : '44%'; prop.style.right = tall ? 0 : '5vw'; }
         m.H = prop.offsetHeight;
         // room the face needs above the prop, so short screens scroll the prop instead of squashing the duck
-        const face = { toast: 70 + 170 * S0, talk: tall ? 0.33 * vh : 76, egg: m.cap?.offsetHeight + 236 * S0, mail: 74 + 244 * min(S0, 0.5) }[name] || 74 + 200 * min(S0, 0.5);
+        const face = { toast: 70 + 170 * S0, talk: tall ? max(0.33 * vh, 165) : 76, egg: m.cap?.offsetHeight + 236 * S0, mail: 74 + 244 * min(S0, 0.5) }[name] || 74 + 200 * min(S0, 0.5);
         const least = max(lo * vh, face);
         m.top = name === 'talk' && !tall ? max(least, (vh - m.H) / 2) : max(least, vh - m.H - gap);
         m.over = max(0, m.top + m.H + (gap || (name === 'talk' ? 40 : 0)) - vh);
@@ -86,7 +89,7 @@
       const p = (y - m.at) / vh, rest = (m.at + m.len - y) / vh, last = m.i === beats.length - 1;
       if (p < -0.2 || (rest < -0.2 && !last)) { if (m.away !== (p < 0)) { m.away = p < 0; m.pin.style.translate = ''; place(m, m.away ? 0 : 1, m.away ? 0 : 1); } continue; }
       // the page scrolls ahead of the duck on a fast flick: keep the section on screen until the duck is done with it
-      m.away = null; m.pin.style.translate = `0 ${scrollY - clamp(scrollY, m.at, m.at + m.len)}px`;
+      m.away = null; m.pin.style.translate = `0 ${scrollY - clamp(scrollY, m.at, last ? Infinity : m.at + m.len)}px`;
       place(m, m.i ? clamp(p / IN) : 1, last ? 0 : clamp((OUT - rest) / OUT), slid(m, y));
     }
   }
@@ -155,9 +158,9 @@
 
   /* ---------- moods ---------- */
   let time = 0, mood = null, active = 0, pokes = [], chewAt = -9, lookEl = null, typed = 0, ptr = null, lastNear = null, asleep = false, blinkAt = 1.8, shown = ['round', 'round'], swapAt = [-9, -9], born = calm || location.hash || scrollY > 40 ? 99 : 0;
-  const feel = (m, secs = 1.2) => { mood = { ...m, until: time + secs }; };
+  const feel = (m, secs = 1.2) => { mood = { ...m, until: (calm ? performance.now() / 1000 : time) + secs }; if (calm && secs < 60) setTimeout(kick, secs * 1000 + 50); };
   const wake = () => { if (asleep) { asleep = false; feel({ eyes: 'wide' }, 0.55); sp.hop.v = -900; } active = time; };
-  const quack = () => { sp.qk.v = 34; letters.forEach((l, i) => l.v = -(260 + 60 * sin(i * 2))); };
+  const quack = () => { if (calm) return; sp.qk.v = 34; letters.forEach((l, i) => l.v = -(260 + 60 * sin(i * 2))); };
 
   function poke(x, y) {
     const s = now.s, bx = now.beakX, by = now.beakY;
@@ -202,15 +205,16 @@
     } else W.sneezed = false;
     show(part.moth, bug);
 
-    // where it looks, in screen pixels
+    // where it looks, in screen pixels; on phones the face fills the width, so it turns less or an eye leaves the screen
+    const turn = p.turn * (tall ? 0.5 : 1);
     let look = null;
     if (lookEl) { const r = lookEl.getBoundingClientRect(); look = [r.left + min(r.width - 12, 16 + typed * 8.5), r.top + r.height * 0.4]; }
     else if (bug) look = [now.x + bug[0] * s, now.y + bug[1] * s];
     else if (ptr && idle < 9) look = ptr;
     if (calm || near.still || asleep) look = null;
     let yaw = 0, pitch = 0;
-    if (look) { yaw = clamp((look[0] - now.x) / vw * 0.62, -0.27, 0.27) * p.turn; pitch = clamp((look[1] - now.y) / vh * 0.34, -0.12, 0.06) * p.turn; }
-    else if (!calm && !near.still && !asleep) { const g = sin(floor(time / 2.6) * 12.9); yaw = g * 0.09 * p.turn; pitch = p.ly * 0.06; }
+    if (look) { yaw = clamp((look[0] - now.x) / vw * 0.62, -0.27, 0.27) * turn; pitch = clamp((look[1] - now.y) / vh * 0.34, -0.12, 0.06) * turn; }
+    else if (!calm && !near.still && !asleep) { const g = sin(floor(time / 2.6) * 12.9); yaw = g * 0.09 * turn; pitch = p.ly * 0.06; }
     if (born < 1.3) yaw = born > 0.95 ? 0.2 : born > 0.62 ? -0.2 : 0;
     if (near.bot) { yaw = Math.round(yaw * 14) / 14; }
     yaw = pull(sp.yaw, yaw, dt); pitch = pull(sp.pitch, pitch, dt);
@@ -299,20 +303,22 @@
     sy = calm ? y : sy + (y - sy) * (1 - Math.exp(-dt * 13)); if (abs(y - sy) < 0.2) sy = y;
     bar.classList.toggle('on', y > 30);
     draw(dt); moveProps(sy);
-    if (!calm && !document.hidden) requestAnimationFrame(frame);
+    if (!calm && !document.hidden) kick();
   }
-  const kick = () => requestAnimationFrame(frame);
+  let raf = 0;
+  const kick = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }; // never two loops at once
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !calm) kick(); });
   if (calm) for (const e of ['scroll', 'focusin', 'focusout', 'click', 'pointerover']) addEventListener(e, kick, { passive: true });
 
   function settle() { measure(); for (const m of beats) m.away = undefined; const p = poseAt(sy); for (const k in NUM) { sp[k].x = p[k]; sp[k].v = 0; } if (calm) kick(); }
   let size = '';
-  // phone address bars resize the window while scrolling: ignore small height changes
-  addEventListener('resize', () => { if (innerWidth !== size[0] || abs(innerHeight - size[1]) > 130) { size = [innerWidth, innerHeight]; const i = beats.findLastIndex(m => sy >= m.at), k = (sy - beats[i].at) / beats[i].len; settle(); scrollTo({ top: sy = beats[i].at + k * beats[i].len, behavior: 'instant' }); } });
+  // phone address bars resize the window while scrolling: ignore small height changes there
+  const slack = matchMedia('(pointer: coarse)').matches ? 130 : 0;
+  addEventListener('resize', () => { if (innerWidth !== size[0] || abs(innerHeight - size[1]) > slack) { size = [innerWidth, innerHeight]; const i = beats.findLastIndex(m => sy >= m.at), k = (sy - beats[i].at) / beats[i].len; settle(); scrollTo({ top: sy = beats[i].at + k * beats[i].len, behavior: 'instant' }); } });
 
-  addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; if (e.pointerType === 'mouse') wake(); root.style.cursor = !e.target.closest('a,button,input,textarea,label,.prop') && now.eye && hypot(e.clientX - now.beakX, e.clientY - now.beakY - 60 * now.s) < 190 * now.s ? 'pointer' : ''; }, { passive: true });
+  addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; if (e.pointerType === 'mouse') wake(); root.style.cursor = !calm && !e.target.closest('a,button,input,textarea,label,.prop') && now.eye && hypot(e.clientX - now.beakX, e.clientY - now.beakY - 60 * now.s) < 190 * now.s ? 'pointer' : ''; }, { passive: true });
   addEventListener('pointerdown', e => { ptr = [e.clientX, e.clientY]; wake(); }, { passive: true });
-  addEventListener('pointerup', e => { if (!calm && !e.target.closest('a,button,input,textarea,label,.prop')) poke(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerup', e => { if (!calm && !e.button && !e.target.closest('a,button,input,textarea,label,.prop')) poke(e.clientX, e.clientY); }, { passive: true });
   document.addEventListener('pointerleave', () => ptr = null);
   addEventListener('keydown', wake);
 

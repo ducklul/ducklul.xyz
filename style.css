@@ -204,6 +204,7 @@ html:not(.live) :is(.steam, .snake, .tail) { display: none; }
   .toasts h2 { padding-bottom: 0.6rem; }
   .toasts article { padding: 2.2rem 2.2rem 1.8rem; row-gap: 0.5rem; }
   .toasts p { min-height: 4lh; display: grid; place-content: center; }
+  .cap h2 { font-size: clamp(1.4rem, 7.4vw, 2rem); }
   .yr { font-size: 21vw; }
   .books .yr { font-size: 17vw; }
   .live :is(.mug, .window, .chest) { min-height: 60svh; }
@@ -230,10 +231,11 @@ html:not(.live) :is(.steam, .snake, .tail) { display: none; }
   .window { padding-block: 4rem 2rem; }
 }
 @media (max-height: 480px) and (min-width: 560px) {
-  #home .title { top: 58svh; }
+  #home .title { top: 60svh; }
   .socials { left: 6vw; right: auto; bottom: 0.75rem; display: grid; grid-template-columns: repeat(4, 44px); gap: 0; }
-  .where { left: auto; right: 6vw; bottom: 1.3rem; }
-  .cap { padding-block: 3.6rem 2.6rem; }
+  .where { left: auto; right: 6vw; bottom: 1.3rem; text-align: right; }
+  #home .where { max-width: 7.5rem; }
+  .cap { padding-block: 4.4rem 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
