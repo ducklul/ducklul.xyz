@@ -118,7 +118,7 @@
   const pull = (s, to, dt) => { s.v += ((to - s.x) * s.k - s.v * s.c) * dt; s.x += s.v * dt; return s.x; };
   const sp = {}, now = { x: 0, y: 0, s: 1, open: 0 };
   for (const k in NUM) sp[k] = spring(0, 190, 24);
-  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), puff: spring(0, 160, 16) });
+  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), puff: spring(0, 160, 16), moon: spring(0, 90, 11) });
   const looks = eyes.map(() => [spring(0, 260, 26), spring(0, 260, 26)]);
 
   /* ---------- voice ---------- */
@@ -171,6 +171,8 @@
     for (let i = 0; i < 2; i++) if (hypot(x - now.eye[i][0], y - now.eye[i][1]) < 100 * s) { feel({ eyes: 'tag' }, 0.7); sp.hop.v = 500; return true; }
     for (let i = 0; i < 2; i++) if (hypot(x - now.cheek[i][0], (y - now.cheek[i][1]) * 1.6) < 90 * s) { feel({ eyes: 'happy', blush: 1 }, 1.6); return true; }
   }
+
+  const moon = $('.moon'); let taps = 0, moonUntil = -1;
 
   /* ---------- drawing ---------- */
   let sy = scrollY, prev = 0, W = {};
@@ -285,6 +287,16 @@
     noses.forEach((n, i) => { n.setAttribute('cx', (i ? 38 : -38) * w + yaw * 70); n.setAttribute('cy', 2 + up + pitch * 40); n.style.display = name === 'toast' ? 'none' : ''; });
     show(part.noise, qk > 0.45); if (qk > 0.45) T(part.noise, `translate(${bx} ${by - 30}) scale(${0.8 + qk * 0.25})`);
 
+    // a speck in the night sky, unless someone wakes it
+    const night = near.bot && g < 1.2, rise = pull(sp.moon, night && time < moonUntil ? 1 : 0, calm ? 0.1 : dt), size = clamp(min(vw / 1400, vh / 850), 0.55, 1);
+    show(moon, night);
+    if (night) {
+      const [x0, y0, x1, y1] = tall ? [vw * 0.08, 84, vw * 0.21, 142] : [vw * 0.955, vh * 0.36, vw - max(105 * size, vw * 0.13), vh * 0.32];
+      T(moon, `translate(${lerp(x0, x1, rise)} ${lerp(y0, y1, rise)}) rotate(${lerp(-38, calm ? 0 : sin(time * 1.7) * 7, clamp(rise))}) scale(${max(0.07, lerp(0.07, size, rise))})`);
+      $('.crescent', moon).style.opacity = max(0.16 + 0.12 * taps, clamp(rise * 3)); $('.moonbill', moon).style.opacity = clamp(rise * 4 - 1);
+      T($('.peep', moon), `translate(0 ${-48 * (1 - (blinking ? 0.1 : 1))}) scale(1 ${blinking ? 0.1 : 1})`);
+    } else taps = 0;
+
     // asleep
     show(part.snot, asleep); show(part.zzz, asleep);
     if (asleep) { const g = 0.75 + 0.6 * sin(time * 1.6); T(part.snot, `translate(${bx + 34} ${by - 26}) scale(${max(0.15, g)})`); $$('path', part.zzz).forEach((z, i) => { const f = (time * 0.28 + i / 3) % 1; T(z, `translate(${360 + f * 110 + sin(f * 9) * 14} ${-190 - f * 120}) scale(${(0.5 + f) * sin(f * PI)}) rotate(${-8 + f * 16})`); }); }
@@ -327,6 +339,13 @@
   }
   // still here after a click means the browser refused to close the tab
   $('.control-btn.close').addEventListener('click', () => { quack(); say(0.75); if (!mood?.tears) feel({ sad: 1, tears: 1 }, 4); });
+
+  moon.addEventListener('click', () => {
+    if (time < moonUntil) return say(1.7);
+    if (++taps < 3) return;
+    taps = 0; moonUntil = time + 7; say(1.7); feel({ eyes: 'wide' }, 1);
+    if (calm) { sp.moon.x = 1; sp.moon.v = 0; setTimeout(() => { sp.moon.x = 0; kick(); }, 7100); }
+  });
 
   // it reads along while you type
   const form = $('.contact-form');
