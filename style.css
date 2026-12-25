@@ -10,6 +10,7 @@
   scroll-behavior: smooth;
   scrollbar-color: var(--navy) var(--duck);
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 *, *::before, *::after { box-sizing: border-box; }
 ::selection { background: var(--navy); color: var(--duck); }

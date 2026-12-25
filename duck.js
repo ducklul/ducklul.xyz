@@ -117,6 +117,38 @@
   Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), puff: spring(0, 160, 16) });
   const looks = eyes.map(() => [spring(0, 260, 26), spring(0, 260, 26)]);
 
+  /* ---------- voice ---------- */
+  // Generated, not a recording: a buzzy throat pushed through two resonances, tuned to match real duck calls.
+  const RATE = 22050;
+  function voice() {
+    const out = new Float32Array(RATE * 0.21), tubes = [[1150, 1650, 150, 1, 0, 0], [1800, 1900, 120, 0.28, 0, 0]];
+    let phase = 0, x1 = 0, x2 = 0, top = 0;
+    for (let i = 0; i < out.length; i++) {
+      const t = i / out.length, open = sin(PI * t ** 0.8);
+      phase += (200 + 40 * open) * (0.97 + 0.06 * random()) / RATE;
+      const saw = 1 - phase % 1, x = saw ** 5 + 0.3 * saw * (random() - 0.5), buzz = x - x2;
+      x2 = x1; x1 = x;
+      for (const m of tubes) {
+        const [shut, wide, width, gain, y1, y2] = m, k = Math.exp(-PI * width / RATE);
+        m[4] = buzz * (1 - k) + 2 * k * cos(2 * PI * lerp(shut, wide, open) / RATE) * y1 - k * k * y2; m[5] = y1;
+        out[i] += m[4] * gain;
+      }
+      out[i] *= min(1, t / 0.02) * min(1, 0.35 + t * 1.8) * min(1, (1 - t) / 0.2);
+      top = max(top, abs(out[i]));
+    }
+    return out.map(v => v / top);
+  }
+  let audio, honk;
+  function say(pitch = 1) {
+    if (!window.AudioContext) return;
+    audio ||= new AudioContext(); audio.resume();
+    if (!honk) { honk = audio.createBuffer(1, RATE * 0.21, RATE); honk.copyToChannel(voice(), 0); }
+    const src = new AudioBufferSourceNode(audio, { buffer: honk, playbackRate: pitch * (0.93 + random() * 0.14) });
+    src.connect(new GainNode(audio, { gain: 0.35 })).connect(audio.destination); src.start();
+  }
+  // phones only unlock sound once the finger lifts
+  addEventListener('touchend', () => audio?.resume(), { passive: true });
+
   /* ---------- moods ---------- */
   let time = 0, mood = null, active = 0, pokes = [], chewAt = -9, lookEl = null, typed = 0, ptr = null, lastNear = null, asleep = false, blinkAt = 1.8, shown = ['round', 'round'], swapAt = [-9, -9], born = calm || location.hash || scrollY > 40 ? 99 : 0;
   const feel = (m, secs = 1.2) => { mood = { ...m, until: time + secs }; };
@@ -127,7 +159,7 @@
     const s = now.s, bx = now.beakX, by = now.beakY;
     pokes = [...pokes.filter(t => time - t < 3), time];
     if (abs(x - bx) < 200 * s * now.w && y > by - 60 * s && y < by + (180 + now.open) * s) {
-      quack();
+      quack(); say(pokes.length > 9 ? 0.75 : pokes.length > 5 ? 1.3 : 1);
       if (pokes.length > 9) feel({ eyes: 'dizzy', spin: 1 }, 3);
       else if (pokes.length > 5) feel({ brow: 20, vein: 1, eyes: 'round' }, 2.2);
       return true;
@@ -279,7 +311,8 @@
   addEventListener('resize', () => { if (innerWidth !== size[0] || abs(innerHeight - size[1]) > 130) { size = [innerWidth, innerHeight]; const i = beats.findLastIndex(m => sy >= m.at), k = (sy - beats[i].at) / beats[i].len; settle(); scrollTo({ top: sy = beats[i].at + k * beats[i].len, behavior: 'instant' }); } });
 
   addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; if (e.pointerType === 'mouse') wake(); root.style.cursor = !e.target.closest('a,button,input,textarea,label,.prop') && now.eye && hypot(e.clientX - now.beakX, e.clientY - now.beakY - 60 * now.s) < 190 * now.s ? 'pointer' : ''; }, { passive: true });
-  addEventListener('pointerdown', e => { ptr = [e.clientX, e.clientY]; wake(); if (!calm && !e.target.closest('a,button,input,textarea,label,.prop')) poke(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => { ptr = [e.clientX, e.clientY]; wake(); }, { passive: true });
+  addEventListener('pointerup', e => { if (!calm && !e.target.closest('a,button,input,textarea,label,.prop')) poke(e.clientX, e.clientY); }, { passive: true });
   document.addEventListener('pointerleave', () => ptr = null);
   addEventListener('keydown', wake);
 
@@ -290,7 +323,7 @@
     el.addEventListener('pointerleave', () => { mood = null; });
   }
   // still here after a click means the browser refused to close the tab
-  $('.control-btn.close').addEventListener('click', () => { quack(); if (!mood?.tears) feel({ sad: 1, tears: 1 }, 4); });
+  $('.control-btn.close').addEventListener('click', () => { quack(); say(0.75); if (!mood?.tears) feel({ sad: 1, tears: 1 }, 4); });
 
   // it reads along while you type
   const form = $('.contact-form');
