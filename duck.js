@@ -109,7 +109,7 @@
       t = `translateY(${top + out ** 2 * drop}px)`;
       [$('p', m.prop), $('.what', m.prop), $('.yr', m.prop)].forEach((b, j) => b.style.transform = `translateX(${(j % 2 ? -1 : 1) * (1 - back(inn * 1.9 - j * 0.42)) * vw + [0, -10, 14][j]}px) rotate(${[0, 0.4, -0.7][j]}deg)`);
     }
-    if (m.name === 'mail') { t += ` rotate(${(1 - e) * -5}deg)`; bill.style.zIndex = inn > 0 ? 2 : 0; } // the beak bites over the paper
+    if (m.name === 'mail') { t += ` rotate(${(1 - e) * -5}deg)`; bill.style.zIndex = inn > 0 && now.dip < 0.02 ? 2 : 0; } // the beak bites over the paper
     if (m.name === 'mug') t += ` rotate(${(1 - e) * 7}deg)`;
     m.prop.style.transform = t; const on = inn > 0 && out < 1; m.prop.style.opacity = +on; m.prop.style.pointerEvents = on ? '' : 'none';
     if (m.cap) m.cap.style.transform = `translateY(${(-(1 - e) - out ** 2) * m.cap.offsetHeight * 1.05}px)`;
@@ -121,7 +121,7 @@
   const pull = (s, to, dt) => { s.v += ((to - s.x) * s.k - s.v * s.c) * dt; s.x += s.v * dt; return s.x; };
   const sp = {}, now = { x: 0, y: 0, s: 1, open: 0 };
   for (const k in NUM) sp[k] = spring(0, 190, 24);
-  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15) });
+  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), dip: spring(0, 170, 17) });
   const looks = eyes.map(() => [spring(0, 260, 26), spring(0, 260, 26)]);
 
   /* ---------- voice ---------- */
@@ -146,9 +146,9 @@
     return out.map(v => v / top);
   }
   let audio, honk;
+  const unlock = () => { if (window.AudioContext) { audio ||= new AudioContext(); audio.resume(); } return audio; };
   function say(pitch = 1) {
-    if (!window.AudioContext) return;
-    audio ||= new AudioContext(); audio.resume();
+    if (!unlock()) return;
     if (!honk) { honk = audio.createBuffer(1, RATE * 0.21, RATE); honk.copyToChannel(voice(), 0); }
     const src = new AudioBufferSourceNode(audio, { buffer: honk, playbackRate: pitch * (0.93 + random() * 0.14) });
     src.connect(new GainNode(audio, { gain: 0.35 })).connect(audio.destination); src.start();
@@ -157,8 +157,9 @@
   addEventListener('touchend', () => audio?.resume(), { passive: true });
 
   /* ---------- moods ---------- */
-  let time = 0, mood = null, active = 0, pokes = [], chewAt = -9, lookEl = null, typed = 0, ptr = null, lastNear = null, asleep = false, blinkAt = 1.8, shown = ['round', 'round'], swapAt = [-9, -9], born = calm || location.hash || scrollY > 40 ? 99 : 0;
-  const feel = (m, secs = 1.2) => { mood = { ...m, until: (calm ? performance.now() / 1000 : time) + secs }; if (calm && secs < 60) setTimeout(kick, secs * 1000 + 50); };
+  let time = 0, mood = null, active = 0, pokes = [], chewAt = -9, lookEl = null, typed = 0, ptr = null, lastNear = null, asleep = false, blinkAt = 1.8, shown = ['round', 'round'], swapAt = [-9, -9], born = calm || location.hash || scrollY > 40 ? 99 : 0, dipUntil = 0;
+  const clock = () => calm ? performance.now() / 1000 : time; // reduced motion only draws on demand, so its time is stale
+  const feel = (m, secs = 1.2) => { mood = { ...m, until: clock() + secs }; if (calm && secs < 60) setTimeout(kick, secs * 1000 + 50); };
   const wake = () => { if (asleep) { asleep = false; feel({ eyes: 'wide' }, 0.55); sp.hop.v = -900; } active = time; };
   const quack = () => { if (calm) return; sp.qk.v = 34; letters.forEach((l, i) => l.v = -(260 + 60 * sin(i * 2))); };
 
@@ -219,9 +220,13 @@
     if (near.bot) { yaw = Math.round(yaw * 14) / 14; }
     yaw = pull(sp.yaw, yaw, dt); pitch = pull(sp.pitch, pitch, dt);
 
+    // ducked down out of sight, then back up with a quack
+    const dip = now.dip = calm ? +(time < dipUntil) : pull(sp.dip, time < dipUntil ? 1 : 0, dt);
+    if (dipUntil && time >= dipUntil && dip < 0.3) { dipUntil = 0; quack(); say(1.15); }
+
     // camera
     const spin = m.spin ? sin(time * 7) * 5 : 0, tilt = spin + (chewing ? sin(time * 12) * 1.6 : 0) + (asleep ? 4 : 0) + (calm ? 0 : sin(time * 0.9) * 0.6 * !near.still);
-    now.lift = p.lift; const Y = now.y - p.lift + (breathe + hop * 0.12) * s;
+    now.lift = p.lift; const restY = now.y - p.lift, Y = restY + (breathe + hop * 0.12) * s + dip * (vh - restY + (p.head ? 760 : 320) * s);
     for (const c of cams) T(c, `translate(${now.x.toFixed(2)} ${Y.toFixed(2)}) rotate(${tilt.toFixed(3)}) scale(${s.toFixed(5)})`);
     document.body.style.backgroundColor = `rgb(${p.bg.map(Math.round)})`; root.style.setProperty('--skin', `rgb(${p.skin.map(Math.round)})`);
 
@@ -330,6 +335,8 @@
   }
   // still here after a click means the browser refused to close the tab
   $('.control-btn.close').addEventListener('click', () => { quack(); say(0.75); if (!mood?.tears) feel({ sad: 1, tears: 1 }, 4); });
+
+  $('.control-btn.minimize').addEventListener('click', () => { unlock(); dipUntil = clock() + 1.1; if (calm) setTimeout(kick, 1150); });
 
   // it reads along while you type
   const form = $('.contact-form');
