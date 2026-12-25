@@ -92,7 +92,7 @@ a { color: inherit; font-weight: 800; text-underline-offset: 0.25em; text-decora
 .ears path { stroke: #8ba3b9; stroke-width: 22; }
 .ears .bulb { fill: #ff7f6b; }
 /* hidden until duck.js asks for them */
-.far, .puff, .tuft, .ears, .head, .shade, .seams, .hatch, .plus, .lens, .frames, .brow, .tear, .sweat, .vein, .noise, .snot, .zzz, .moth, .moon { visibility: hidden; }
+.far, .tuft, .ears, .head, .shade, .seams, .hatch, .plus, .lens, .frames, .brow, .tear, .sweat, .vein, .noise, .snot, .zzz, .moth, .moon { visibility: hidden; }
 .moon:not(.on) { pointer-events: none; }
 .on { visibility: visible; }
 

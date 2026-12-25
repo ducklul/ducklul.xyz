@@ -14,7 +14,7 @@
 
   /* ---------- parts ---------- */
   const R = 620, cams = $$('.cam'), beaks = $$('.beak'), eyes = $$('.eye'), cheeks = $$('.cheek'), brows = $$('.brow'), tears = $$('.tear'), lens = $$('.lens');
-  const part = Object.fromEntries(['far', 'wing', 'puff', 'tuft', 'ears', 'head', 'shade', 'seams', 'frames', 'sweat', 'vein', 'noise', 'snot', 'zzz', 'moth', 'mouth', 'tongue', 'jaw', 'upper', 'bulb'].map(k => [k, $('.' + k)]));
+  const part = Object.fromEntries(['far', 'wing', 'tuft', 'ears', 'head', 'shade', 'seams', 'frames', 'sweat', 'vein', 'noise', 'snot', 'zzz', 'moth', 'mouth', 'tongue', 'jaw', 'upper', 'bulb'].map(k => [k, $('.' + k)]));
   const gape = $('#gape path'), noses = $$('.nose'), letters = $$('h1 span').map(el => ({ el, y: 0, v: 0 }));
   const show = (el, on) => el.classList.toggle('on', !!on), T = (el, t) => el.setAttribute('transform', t), D = (el, d) => el.setAttribute('d', d);
 
@@ -118,7 +118,7 @@
   const pull = (s, to, dt) => { s.v += ((to - s.x) * s.k - s.v * s.c) * dt; s.x += s.v * dt; return s.x; };
   const sp = {}, now = { x: 0, y: 0, s: 1, open: 0 };
   for (const k in NUM) sp[k] = spring(0, 190, 24);
-  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), puff: spring(0, 160, 16), moon: spring(0, 90, 11) });
+  Object.assign(sp, { yaw: spring(0, 90, 15), pitch: spring(0, 90, 15), qk: spring(0, 520, 20), hop: spring(0, 260, 15), moon: spring(0, 90, 11) });
   const looks = eyes.map(() => [spring(0, 260, 26), spring(0, 260, 26)]);
 
   /* ---------- voice ---------- */
@@ -191,8 +191,6 @@
     // body of the pose
     for (const k in NUM) now[k] = calm ? p[k] : pull(sp[k], p[k], dt);
     const s = now.s, breathe = calm ? 0 : sin(time * (asleep ? 1.6 : 2)) * (asleep ? 14 : 5), hop = pull(sp.hop, 0, dt), qk = pull(sp.qk, 0, dt);
-    if (chewing) sp.puff.x = 0.8 + 0.2 * sin(time * 24);
-    const puff = pull(sp.puff, 0, dt);
 
     // butterfly, for when nobody is touching anything
     let bug = null;
@@ -228,9 +226,8 @@
     // whole head, only when the camera is far enough back to see it
     const g = now.grow, bird = p.head && !p.head.bot, bot = p.head?.bot, far = 520 * (g - 1);
     show(part.head, 1); for (const k of ['far', 'shade', 'tuft']) show(part[k], bird);
-    show(part.ears, bot); show(part.seams, bot); show(part.puff, puff > 0.02 && bird);
+    show(part.ears, bot); show(part.seams, bot);
     T(part.head, `scale(${g})`);
-    if (puff > 0.02) T(part.puff, `scale(${0.8 + puff * 0.28} 1)`);
     if (bird) { T(part.far, `translate(0 ${far})`); T(part.tuft, `translate(${yaw * 260} ${-pitch * 120 - far}) skewX(${-yaw * 30 + (calm ? 0 : sin(time * 2.4) * 3)})`); T(part.wing, `translate(-440 720) rotate(${name === 'talk' && !calm && chew > 1.8 && chew < 5 ? 78 + sin(time * 13) * 16 : 4 + breathe}) scale(0.85)`); T(part.shade, `translate(${-yaw * 90} 0) scale(${g})`); }
     if (bot) { T(part.ears, `scale(${g})`); T(part.seams, `translate(${yaw * 420} ${pitch * 300}) scale(${g})`); part.bulb.style.fill = calm || time % 1.2 < 0.6 ? '#ff7f6b' : '#ffd84d'; }
 
@@ -263,7 +260,7 @@
       show(tears[i], m.tears); if (m.tears) { const f = calm ? 0.4 : (time * 0.8 + i * 0.5) % 1; T(tears[i], `translate(${x + side * 30} ${y + 96 + f * 170}) scale(${sin(f * PI) * 1.1})`); }
       // cheeks
       const [qx, qy, cx] = spot(side * 410, 40, 1, yaw, pitch), pop = back((born - 1) / 0.3); now.cheek[i] = [now.x + qx * s, Y + qy * s];
-      T(cheeks[i], `translate(${qx + side * puff * 60} ${qy + puff * 20}) scale(${max(0.12, cx) * pop * (1 + puff * 0.35)} ${pop * (1 + puff * 0.5)})`);
+      T(cheeks[i], `translate(${qx} ${qy}) scale(${max(0.12, cx) * pop} ${pop})`);
       show($('.hatch', cheeks[i]), (m.blush || near.blush) && !near.bot); show($('.plus', cheeks[i]), near.bot); $('ellipse', cheeks[i]).style.display = near.bot ? 'none' : '';
     });
     show(part.frames, near.glasses);
