@@ -143,7 +143,7 @@
   function draw(dt) {
     const p = poseAt(sy), near = p.near.pose, name = p.near.name, idle = time - active;
     if (mood && time > mood.until) mood = null;
-    if (lastNear && lastNear !== name) { if (lastNear === 'toast' && name === 'talk') chewAt = time; if (mood && !mood.tears) mood = null; lastNear = name; }
+    if (lastNear && lastNear !== name) { if (lastNear === 'toast' && name === 'talk') chewAt = time; if (mood && !mood.stay) mood = null; lastNear = name; }
     lastNear ||= name;
     const chew = time - chewAt, chewing = !calm && name === 'talk' && chew > 0.25 && chew < 2, talking = !calm && name === 'talk' && chew > 2.3 && chew < 5.5;
     const home = name === 'home' && born > 3 && !calm, m = mood || {};
@@ -284,12 +284,12 @@
   addEventListener('keydown', wake);
 
   // reactions to what the visitor points at
-  const reacts = [['.toasts article', { eyes: 'star' }], ['#home .btn', { eyes: 'star' }], ['.social', { eyes: 'happy', blush: 1 }], ['.control-btn.close', { eyes: 'wide' }], ['.contact-form .btn', { eyes: 'star' }]];
+  const reacts = [['.toasts article', { eyes: 'star' }], ['#home .btn', { eyes: 'star' }], ['.social', { eyes: 'happy', blush: 1 }], ['.control-btn.close', { sad: 1, tears: 1 }], ['.contact-form .btn', { eyes: 'star' }]];
   for (const [q, m] of reacts) for (const el of $$(q)) {
-    el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && !(mood && mood.tears) && feel(m, 1e9));
-    el.addEventListener('pointerleave', () => { if (mood && !mood.tears) mood = null; });
+    el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && !(mood && mood.stay) && feel(m, 1e9));
+    el.addEventListener('pointerleave', () => { if (mood && !mood.stay) mood = null; });
   }
-  $('.control-btn.close').addEventListener('click', () => feel({ sad: 1, tears: 1, eyes: 'round' }, 1e9));
+  $('.control-btn.close').addEventListener('click', () => feel({ sad: 1, tears: 1, stay: 1 }, 1e9));
   $('.dropdown-close-btn').addEventListener('click', () => feel({ eyes: 'happy', blush: 1 }, 1.4));
 
   // it reads along while you type
