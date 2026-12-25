@@ -35,7 +35,7 @@
     code: m => ({ ...over(m.top, 101, min(S0 * 1.22, (m.top - 74) / 276)), eyes: 'tag', still: 1 }),
     nerd: m => ({ ...over(m.top, 101, min(S0 * (tall ? 1.02 : 1.2), (m.top - 74) / 292)), glasses: 1, ly: 0.6 }),
     robot: m => { const s = (m.top - (tall ? 64 : 16)) / 1050; return { ...over(m.top, 350, s), bg: NAVY, skin: STEEL, eyes: 'led', grow: 1, bot: 1 }; },
-    mail: m => ({ ...over(m.top, 66, min(S0 * 1.05, (m.top - 74) / 244)), open: 34, ly: 0.5, front: 1, turn: 0.45, nod: 0 }),
+    mail: m => ({ ...over(m.top, 66, min(S0 * 1.05, (m.top - 74) / 244)), open: 34, ly: 0.5, turn: 0.45, nod: 0 }),
   };
   // grow: 1 is the real head, 6 is a head so big it fills the screen
   const NUM = { x: 0, y: 0, s: 1, w: 1, open: 0, lx: 0, ly: 0, turn: 1, nod: 1, grow: 6 };
@@ -48,7 +48,7 @@
     S0 = (tall ? 1.02 * vw : min(0.74 * vw, 1.2 * vh)) / 1000;
     let y = 0;
     beats = $$('.beat').map((el, i, all) => {
-      const name = el.dataset.face, prop = $('.prop', el), [lo, gap, hold] = HOLD[name], m = { el, name, prop, cap: $('.cap', el), i };
+      const name = el.dataset.face, prop = $('.prop', el), [lo, gap, hold] = HOLD[name], m = { el, name, prop, pin: $('.pin', el), cap: $('.cap', el), i };
       if (prop) {
         if (name === 'talk') { prop.style.left = tall ? 0 : '44%'; prop.style.right = tall ? 0 : '5vw'; }
         m.H = prop.offsetHeight;
@@ -63,7 +63,7 @@
       (el.id ? el : i && all[i].parentElement.id === 'experience' && name === 'egg' ? el.parentElement : el).style.scrollMarginTop = i ? -(IN + 0.06) * vh + 'px' : 0;
       return m;
     });
-    beats.forEach(m => { const { bg = YELLOW, skin = YELLOW, ...p } = POSES[m.name](m); m.pose = { ...NUM, ...p, bg, skin, eyes: p.eyes || 'round' }; });
+    beats.forEach(m => { const { bg = YELLOW, skin = YELLOW, ...p } = POSES[m.name](m); m.pose = { ...NUM, ...p, bg, skin, eyes: p.eyes || 'round' }; m.grip = (m.top - m.pose.y) / m.pose.s; });
   }
 
   // pose at a scroll position: held in the middle of a beat, morphing across its edges
@@ -84,15 +84,19 @@
   function moveProps(y) {
     for (const m of beats) {
       const p = (y - m.at) / vh, rest = (m.at + m.len - y) / vh, last = m.i === beats.length - 1;
-      if (p < -0.2 || (rest < -0.2 && !last)) { if (m.away !== (p < 0)) { m.away = p < 0; place(m, m.away ? 0 : 1, m.away ? 0 : 1); } continue; }
-      m.away = null; place(m, m.i ? clamp(p / IN) : 1, last ? 0 : clamp((OUT - rest) / OUT), slid(m, y));
+      if (p < -0.2 || (rest < -0.2 && !last)) { if (m.away !== (p < 0)) { m.away = p < 0; m.pin.style.translate = ''; place(m, m.away ? 0 : 1, m.away ? 0 : 1); } continue; }
+      // the page scrolls ahead of the duck on a fast flick: keep the section on screen until the duck is done with it
+      m.away = null; m.pin.style.translate = `0 ${scrollY - clamp(scrollY, m.at, m.at + m.len)}px`;
+      place(m, m.i ? clamp(p / IN) : 1, last ? 0 : clamp((OUT - rest) / OUT), slid(m, y));
     }
   }
   function place(m, inn, out, scroll = 0) {
     if (calm) { inn = inn > 0.45 ? 1 : 0; out = out > 0.5 ? 1 : 0; }
     if (m.name === 'home') { title.style.transform = `translateY(${out ** 2 * vh * 0.6}px)`; for (const c of corners) { c.style.opacity = clamp(1 - out * 2.5) * now.intro; c.style.pointerEvents = out > 0.3 ? 'none' : ''; } return; }
-    const e = back(inn), top = m.top - scroll, drop = vh - m.top + 240;
-    let t = `translateY(${top + (1 - e) * drop + out ** 2 * (drop + scroll)}px)`;
+    const e = 1 - (1 - inn) ** 3, drop = vh - m.top + 240, rest = m.top - scroll + (1 - e) * drop;
+    // a held thing never rises past where the face is holding it, even while the face is still catching up
+    const top = m.name === 'talk' ? rest : max(rest, now.y - now.lift + m.grip * now.s);
+    let t = `translateY(${top + out ** 2 * (drop + scroll)}px)`;
     if (m.name === 'toast' && out) { // eaten
       const k = out ** 1.6, cx = now.x - vw / 2, cy = now.beakY + (100 + now.open * 0.45) * now.s - (top + m.H / 2);
       t = `translate(${cx * k}px,${top + cy * k}px) scale(${1 - k * 0.97})`;
@@ -102,9 +106,9 @@
       t = `translateY(${top + out ** 2 * drop}px)`;
       [$('p', m.prop), $('.what', m.prop), $('.yr', m.prop)].forEach((b, j) => b.style.transform = `translateX(${(j % 2 ? -1 : 1) * (1 - back(inn * 1.9 - j * 0.42)) * vw + [0, -10, 14][j]}px) rotate(${[0, 0.4, -0.7][j]}deg)`);
     }
-    if (m.name === 'mail') t += ` rotate(${(1 - e) * -5}deg)`;
+    if (m.name === 'mail') { t += ` rotate(${(1 - e) * -5}deg)`; bill.style.zIndex = inn > 0 ? 2 : 0; } // the beak bites over the paper
     if (m.name === 'mug') t += ` rotate(${(1 - e) * 7}deg)`;
-    m.prop.style.transform = t; m.prop.style.opacity = +(inn > 0 && out < 1);
+    m.prop.style.transform = t; const on = inn > 0 && out < 1; m.prop.style.opacity = +on; m.prop.style.pointerEvents = on ? '' : 'none';
     if (m.cap) m.cap.style.transform = `translateY(${(-(1 - e) - out ** 2) * m.cap.offsetHeight * 1.05}px)`;
   }
   const title = $('#home .title'), corners = [$('.socials'), $('.where')];
@@ -215,10 +219,9 @@
 
     // camera
     const spin = m.spin ? sin(time * 7) * 5 : 0, tilt = spin + (chewing ? sin(time * 12) * 1.6 : 0) + (asleep ? 4 : 0) + (calm ? 0 : sin(time * 0.9) * 0.6 * !near.still);
-    const Y = now.y - p.lift + (breathe + hop * 0.12) * s;
+    now.lift = p.lift; const Y = now.y - p.lift + (breathe + hop * 0.12) * s;
     for (const c of cams) T(c, `translate(${now.x.toFixed(2)} ${Y.toFixed(2)}) rotate(${tilt.toFixed(3)}) scale(${s.toFixed(5)})`);
     document.body.style.backgroundColor = `rgb(${p.bg.map(Math.round)})`; root.style.setProperty('--skin', `rgb(${p.skin.map(Math.round)})`);
-    bill.style.zIndex = near.front ? 2 : 0;
 
     // whole head, only when the camera is far enough back to see it
     const g = now.grow, bird = p.head && !p.head.bot, bot = p.head?.bot, far = 520 * (g - 1);

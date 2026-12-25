@@ -170,7 +170,7 @@ h1 span { display: inline-block; will-change: transform; }
 .chest i:nth-of-type(3) { bottom: 26px; left: 24px; } .chest i:nth-of-type(4) { bottom: 26px; right: 24px; }
 
 /* Contact: a letter in its beak */
-.post { width: min(41rem, 94vw); }
+.post { width: min(41rem, 94vw); transform-origin: 50% 0; }
 .letter { padding: 4.4rem clamp(1.4rem, 4vw, 2.75rem) 2rem; display: grid; gap: 0.6rem; justify-items: start; border: 14px solid; border-image: repeating-linear-gradient(-45deg, #e5533d 0 18px, #fff 18px 36px, #2b6cb0 36px 54px, #fff 54px 72px) 14; background: var(--paper); }
 .letter h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
 .contact-form { display: grid; gap: 0.9rem; width: 100%; margin-top: 0.4rem; justify-items: start; }
