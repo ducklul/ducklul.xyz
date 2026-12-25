@@ -64,7 +64,6 @@ a { color: inherit; font-weight: 800; text-underline-offset: 0.25em; text-decora
 .brow { stroke-width: 22; }
 .tear, .sweat { fill: #6fcdf0; }
 .vein { fill: none; stroke: #e5533d; stroke-width: 15; stroke-linecap: round; }
-.noise { fill: none; stroke: var(--navy); stroke-width: 15; stroke-linecap: round; }
 .mouth { fill: #7d2417; }
 .tongue { fill: #ff8672; }
 .jaw, .nose { fill: var(--rust); }
@@ -79,7 +78,7 @@ a { color: inherit; font-weight: 800; text-underline-offset: 0.25em; text-decora
 .ears path { stroke: #8ba3b9; stroke-width: 22; }
 .ears .bulb { fill: #ff7f6b; }
 /* hidden until duck.js asks for them */
-.far, .tuft, .ears, .head, .shade, .seams, .hatch, .plus, .lens, .frames, .brow, .tear, .sweat, .vein, .noise, .snot, .zzz, .moth { visibility: hidden; }
+.far, .tuft, .ears, .head, .shade, .seams, .hatch, .plus, .lens, .frames, .brow, .tear, .sweat, .vein, .snot, .zzz, .moth { visibility: hidden; }
 .on { visibility: visible; }
 
 /* ---------- Top bar ---------- */

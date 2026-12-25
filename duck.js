@@ -14,7 +14,7 @@
 
   /* ---------- parts ---------- */
   const R = 620, cams = $$('.cam'), beaks = $$('.beak'), eyes = $$('.eye'), cheeks = $$('.cheek'), brows = $$('.brow'), tears = $$('.tear'), lens = $$('.lens');
-  const part = Object.fromEntries(['far', 'wing', 'tuft', 'ears', 'head', 'shade', 'seams', 'frames', 'sweat', 'vein', 'noise', 'snot', 'zzz', 'moth', 'mouth', 'tongue', 'jaw', 'upper', 'bulb'].map(k => [k, $('.' + k)]));
+  const part = Object.fromEntries(['far', 'wing', 'tuft', 'ears', 'head', 'shade', 'seams', 'frames', 'sweat', 'vein', 'snot', 'zzz', 'moth', 'mouth', 'tongue', 'jaw', 'upper', 'bulb'].map(k => [k, $('.' + k)]));
   const gape = $('#gape path'), noses = $$('.nose'), letters = $$('h1 span').map(el => ({ el, y: 0, v: 0 }));
   const show = (el, on) => el.classList.toggle('on', !!on), T = (el, t) => el.setAttribute('transform', t), D = (el, d) => el.setAttribute('d', d);
 
@@ -289,7 +289,6 @@
     const tg = part.tongue; tg.setAttribute('cx', 0); tg.setAttribute('cy', 62 + hi + min(40, open * 0.1)); tg.setAttribute('rx', 104 * w); tg.setAttribute('ry', max(0, min(150, open * 0.5)));
     D(part.upper, `M${q(-170)} ${32 + up}Q${q(-100)} ${-60 + up} 0 ${-40 + up}Q${q(100)} ${-60 + up} ${q(170)} ${32 + up}Q${q(190)} 70 ${q(140)} 82Q0 ${120 + up} ${q(-140)} 82Q${q(-190)} 70 ${q(-170)} ${32 + up}Z`);
     noses.forEach((n, i) => { n.setAttribute('cx', (i ? 38 : -38) * w + yaw * 70); n.setAttribute('cy', 2 + up + pitch * 40); n.style.display = name === 'toast' ? 'none' : ''; });
-    show(part.noise, qk > 0.45); if (qk > 0.45) T(part.noise, `translate(${bx} ${by - 30}) scale(${0.8 + qk * 0.25})`);
 
     // asleep
     show(part.snot, asleep); show(part.zzz, asleep);
