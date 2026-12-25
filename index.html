@@ -20,6 +20,7 @@
   <!-- The duck. duck.js moves these parts; without it this is a still face. -->
   <svg class="duck" viewBox="-500 -230 1000 420" aria-hidden="true">
     <clipPath id="gape"><path/></clipPath>
+    <clipPath id="skull"><ellipse cy="20" rx="640" ry="520"/></clipPath>
     <g class="cam">
       <g class="far">
         <path class="skin" d="M-340 300C-420 640-660 800-720 1500V6000H720V1500C660 800 420 640 340 300Z"/>
@@ -30,7 +31,7 @@
       <g class="ears"><rect x="-712" y="-110" width="120" height="260" rx="44"/><rect x="592" y="-110" width="120" height="260" rx="44"/><path d="M0-480V-640"/><circle class="bulb" cy="-660" r="42"/></g>
       <ellipse class="head skin" cy="20" rx="640" ry="520"/>
       <path class="shade" d="M612 170C520 460 240 540 0 540S-520 460-612 170C-480 392-240 462 0 462S480 392 612 170Z"/>
-      <path class="seams" d="M0-500V-300M-250-460Q-210-300 0-300T250-460M-598 180Q-500 240-470 400M598 180Q500 240 470 400"/>
+      <g clip-path="url(#skull)"><path class="seams" d="M0-700V-300M-295-640-250-460Q-210-300 0-300T250-460L295-640M-794 60-598 180Q-500 240-470 400L-440 560M794 60 598 180Q500 240 470 400L440 560"/></g>
       <g class="cheek" transform="translate(-410 40)"><ellipse rx="66" ry="30"/><path class="hatch" d="M-34 14-22-14M-6 14 6-14M22 14 34-14"/><path class="plus" d="M-44 0H44M0-44V44"/></g>
       <g class="cheek" transform="translate(410 40)"><ellipse rx="66" ry="30"/><path class="hatch" d="M-34 14-22-14M-6 14 6-14M22 14 34-14"/><path class="plus" d="M-44 0H44M0-44V44"/></g>
       <g class="lens"><circle r="116"/></g><g class="lens"><circle r="116"/></g>

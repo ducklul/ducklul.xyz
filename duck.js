@@ -227,7 +227,7 @@
     show(part.ears, bot); show(part.seams, bot);
     T(part.head, `scale(${g})`);
     if (bird) { T(part.far, `translate(0 ${far})`); T(part.tuft, `translate(${yaw * 260} ${-pitch * 120 - far}) skewX(${-yaw * 30 + (calm ? 0 : sin(time * 2.4) * 3)})`); T(part.wing, `translate(-440 720) rotate(${name === 'talk' && !calm && chew > 1.8 && chew < 5 ? 78 + sin(time * 13) * 16 : 4 + breathe}) scale(0.85)`); T(part.shade, `translate(${-yaw * 90} 0) scale(${g})`); }
-    if (bot) { T(part.ears, `scale(${g})`); T(part.seams, `translate(${yaw * 420} ${pitch * 300}) scale(${g})`); part.bulb.style.fill = calm || time % 1.2 < 0.6 ? '#ff7f6b' : '#ffd84d'; }
+    if (bot) { T(part.ears, `scale(${g})`); T(part.seams, `translate(${yaw * 420} ${pitch * 300}) scale(${g})`); T($('#skull ellipse'), `scale(${g})`); part.bulb.style.fill = calm || time % 1.2 < 0.6 ? '#ff7f6b' : '#ffd84d'; }
 
     // eyes
     let type = m.eyes || (asleep ? 'shut' : near.eyes);
