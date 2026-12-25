@@ -74,12 +74,17 @@ a { color: inherit; font-weight: 800; text-underline-offset: 0.25em; text-decora
 .zzz path { fill: none; stroke: var(--navy); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
 .moon { pointer-events: auto; }
 .crescent { fill: #ffe9a8; }
-.fluff { fill: #b7a6f2; }
-.belly { fill: #d9cffb; }
-.cap { fill: #3f9c9a; }
-.spark, .nib { fill: #ffc94d; }
-.peep { fill: #2a1f55; }
-.foot { fill: none; stroke: #ffc94d; stroke-width: 9; stroke-linecap: round; }
+.halo { fill: #fff6cf; opacity: 0.25; }
+.disc { fill: #fff6cf; }
+.gold { fill: #ffc94d; }
+.plume { fill: #35b0b5; }
+.quill { fill: #1f7f8c; }
+.face { fill: #fff3dc; }
+.rosy { fill: #ff9d8a; }
+.peep { fill: #1b2350; }
+.huff { fill: none; stroke: #1b2350; stroke-width: 6; stroke-linecap: round; }
+.beads { fill: none; stroke: #ff7a66; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 11.4; }
+.foot { fill: none; stroke: #ffc94d; stroke-width: 10; stroke-linecap: round; }
 .moth path { fill: #fff; }
 .moth .line { stroke-width: 9; }
 .seams { fill: none; stroke: #8ba3b9; stroke-width: 10; stroke-linecap: round; }

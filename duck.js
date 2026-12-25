@@ -291,9 +291,9 @@
     const night = near.bot && g < 1.2, rise = pull(sp.moon, night && time < moonUntil ? 1 : 0, calm ? 0.1 : dt), size = clamp(min(vw / 1400, vh / 850), 0.55, 1);
     show(moon, night);
     if (night) {
-      const [x0, y0, x1, y1] = tall ? [vw * 0.08, 84, vw * 0.21, 142] : [vw * 0.955, vh * 0.36, vw - max(105 * size, vw * 0.13), vh * 0.32];
+      const [x0, y0, x1, y1] = tall ? [vw * 0.08, 84, vw * 0.21, 142] : [vw * 0.955, vh * 0.36, vw - max(105 * size, vw * 0.13), max(vh * 0.32, 56 + 162 * size)];
       T(moon, `translate(${lerp(x0, x1, rise)} ${lerp(y0, y1, rise)}) rotate(${lerp(-38, calm ? 0 : sin(time * 1.7) * 7, clamp(rise))}) scale(${max(0.07, lerp(0.07, size, rise))})`);
-      $('.crescent', moon).style.opacity = max(0.16 + 0.12 * taps, clamp(rise * 3)); $('.moonbill', moon).style.opacity = clamp(rise * 4 - 1);
+      $('.crescent', moon).style.opacity = max(0.16 + 0.12 * taps, clamp(rise * 3)); $('.nilo', moon).style.opacity = clamp(rise * 4 - 1);
       T($('.peep', moon), `translate(0 ${-48 * (1 - (blinking ? 0.1 : 1))}) scale(1 ${blinking ? 0.1 : 1})`);
     } else taps = 0;
 
