@@ -143,7 +143,7 @@
   function draw(dt) {
     const p = poseAt(sy), near = p.near.pose, name = p.near.name, idle = time - active;
     if (mood && time > mood.until) mood = null;
-    if (lastNear && lastNear !== name) { if (lastNear === 'toast' && name === 'talk') chewAt = time; if (mood && !mood.stay) mood = null; lastNear = name; }
+    if (lastNear && lastNear !== name) { if (lastNear === 'toast' && name === 'talk') chewAt = time; mood = null; lastNear = name; }
     lastNear ||= name;
     const chew = time - chewAt, chewing = !calm && name === 'talk' && chew > 0.25 && chew < 2, talking = !calm && name === 'talk' && chew > 2.3 && chew < 5.5;
     const home = name === 'home' && born > 3 && !calm, m = mood || {};
@@ -279,18 +279,18 @@
   addEventListener('resize', () => { if (innerWidth !== size[0] || abs(innerHeight - size[1]) > 130) { size = [innerWidth, innerHeight]; const i = beats.findLastIndex(m => sy >= m.at), k = (sy - beats[i].at) / beats[i].len; settle(); scrollTo({ top: sy = beats[i].at + k * beats[i].len, behavior: 'instant' }); } });
 
   addEventListener('pointermove', e => { ptr = [e.clientX, e.clientY]; if (e.pointerType === 'mouse') wake(); root.style.cursor = !e.target.closest('a,button,input,textarea,label,.prop') && now.eye && hypot(e.clientX - now.beakX, e.clientY - now.beakY - 60 * now.s) < 190 * now.s ? 'pointer' : ''; }, { passive: true });
-  addEventListener('pointerdown', e => { ptr = [e.clientX, e.clientY]; wake(); if (!calm && !e.target.closest('a,button,input,textarea,label,.prop,.close-dropdown')) poke(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('pointerdown', e => { ptr = [e.clientX, e.clientY]; wake(); if (!calm && !e.target.closest('a,button,input,textarea,label,.prop')) poke(e.clientX, e.clientY); }, { passive: true });
   document.addEventListener('pointerleave', () => ptr = null);
   addEventListener('keydown', wake);
 
   // reactions to what the visitor points at
   const reacts = [['.toasts article', { eyes: 'star' }], ['#home .btn', { eyes: 'star' }], ['.social', { eyes: 'happy', blush: 1 }], ['.control-btn.close', { sad: 1, tears: 1 }], ['.contact-form .btn', { eyes: 'star' }]];
   for (const [q, m] of reacts) for (const el of $$(q)) {
-    el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && !(mood && mood.stay) && feel(m, 1e9));
-    el.addEventListener('pointerleave', () => { if (mood && !mood.stay) mood = null; });
+    el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && feel(m, 1e9));
+    el.addEventListener('pointerleave', () => { mood = null; });
   }
-  $('.control-btn.close').addEventListener('click', () => feel({ sad: 1, tears: 1, stay: 1 }, 1e9));
-  $('.dropdown-close-btn').addEventListener('click', () => feel({ eyes: 'happy', blush: 1 }, 1.4));
+  // still here after a click means the browser refused to close the tab
+  $('.control-btn.close').addEventListener('click', () => { quack(); if (!mood?.tears) feel({ sad: 1, tears: 1 }, 4); });
 
   // it reads along while you type
   const form = $('.contact-form');

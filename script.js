@@ -1,16 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Window controls: close shuts the tab, or shows a hint when the browser refuses. Maximize opens a new tab.
-  const controls = document.querySelector('.mac-window-controls');
-  const dropdown = document.querySelector('.close-dropdown');
-  document.querySelector('.control-btn.close').addEventListener('click', () => {
-    window.close();
-    controls.style.display = 'none';
-    dropdown.classList.remove('hidden');
-  });
-  document.querySelector('.dropdown-close-btn').addEventListener('click', () => {
-    dropdown.classList.add('hidden');
-    controls.style.display = 'flex';
-  });
+  // Window controls: close shuts the tab if the browser allows it, maximize opens a new one.
+  document.querySelector('.control-btn.close').addEventListener('click', () => window.close());
   document.querySelector('.control-btn.maximize').addEventListener('click', () => {
     window.open(window.location.href, '_blank');
   });
